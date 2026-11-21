@@ -7,12 +7,14 @@ import { Textarea } from "~/components/ui/textarea";
 import { cn, formatRelativeTime } from "~/lib/utils";
 import { describeNoteDraft, type NoteDraft } from "~/modules/lesson-notes";
 
+import type { Route } from "../routes/+types/courses.$slug.lessons.$lessonId";
+
 // Laid out like the Questions & Discussion card (CommentThread) so the two
 // writing surfaces on a lesson read as one design.
 export function LessonNote({
   note,
 }: {
-  note: { body: string; updatedAt: string } | null;
+  note: Route.ComponentProps["loaderData"]["note"];
 }) {
   const fetcher = useFetcher<{ ok: boolean; error?: string }>();
   const savedBody = note?.body ?? "";
