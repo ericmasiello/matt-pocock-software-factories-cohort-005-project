@@ -13,14 +13,17 @@ export function describeDraft(
   savedBody: string,
   limit: number
 ): NoteDraft {
-  const tooLong = draft.length > limit;
+  // The save action trims the body before it checks the length and stores
+  // it, so judge the draft by what the server would keep.
+  const stored = draft.trim();
+  const tooLong = stored.length > limit;
   const status: NoteDraftStatus =
-    draft !== savedBody ? "unsaved" : savedBody === "" ? "empty" : "saved";
+    stored !== savedBody ? "unsaved" : savedBody === "" ? "empty" : "saved";
   // The save action rejects a blank body, so a blank draft cannot be saved.
-  const blank = draft.trim() === "";
+  const blank = stored === "";
 
   return {
-    length: draft.length,
+    length: stored.length,
     limit,
     tooLong,
     status,

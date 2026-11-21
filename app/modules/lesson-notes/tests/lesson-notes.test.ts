@@ -54,4 +54,15 @@ describe("describeNoteDraft", () => {
     const draft = describeNoteDraft("x".repeat(MAX_NOTE_LENGTH + 1), "");
     expect(draft.tooLong).toBe(true);
   });
+
+  it("is saved when the box differs from the saved note only by surrounding whitespace, since the server trims", () => {
+    const draft = describeNoteDraft("Result types\n", "Result types");
+    expect(draft.status).toBe("saved");
+    expect(draft.canSave).toBe(false);
+  });
+
+  it("measures the length the server will store, ignoring surrounding whitespace", () => {
+    const draft = describeNoteDraft("abcde\n", "", 5);
+    expect(draft).toMatchObject({ length: 5, tooLong: false, canSave: true });
+  });
 });
